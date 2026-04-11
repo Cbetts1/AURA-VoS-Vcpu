@@ -1,0 +1,13 @@
+# AURA Python dependencies
+
+# AI inference
+llama-cpp-python>=0.2.0
+
+# TUI interface
+rich>=13.0.0
+
+# (Optional) Piper TTS Python bindings — uncomment if using pip-installed Piper
+# piper-tts>=1.2.0
+
+# (Optional) Whisper Python bindings — uncomment for Python-native whisper
+# openai-whisper>=20231117

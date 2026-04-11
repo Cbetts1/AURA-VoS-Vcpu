@@ -1,0 +1,56 @@
+# Model weights (large binary files)
+aura/model/*.bin
+aura/model/*.gguf
+aura/model/*.ggml
+aura/model/*.safetensors
+aura/model/*.pt
+aura/model/*.pth
+
+# Build artifacts
+build/
+*.iso
+*.img
+*.squashfs
+rootfs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+.venv/
+venv/
+env/
+
+# Piper TTS models
+vos/models/
+vos/*.onnx
+
+# Whisper models
+vos/whisper-models/
+
+# llama.cpp build
+aura/llama.cpp/
+aura/llama-cpp/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.docker/
+
+# Logs
+*.log
+logs/
+
+# Conversation history
+data/conversations/
