@@ -1,0 +1,70 @@
+# --------------------------------------------------------------------------
+# Buildroot defconfig for AURA minimal Linux
+#
+# This is a starting-point defconfig for building the AURA root filesystem.
+# To use:
+#   1. Clone Buildroot: git clone https://github.com/buildroot/buildroot
+#   2. Copy this file:  cp kernel/buildroot_defconfig buildroot/.config
+#   3. Run:             cd buildroot && make olddefconfig && make
+#
+# The resulting rootfs (output/images/rootfs.squashfs) is used by
+# scripts/build_iso.sh to create the bootable ISO.
+# --------------------------------------------------------------------------
+
+# Target architecture
+BR2_x86_64=y
+
+# Toolchain
+BR2_TOOLCHAIN_BUILDROOT_GLIBC=y
+
+# Kernel (use latest LTS)
+BR2_LINUX_KERNEL=y
+BR2_LINUX_KERNEL_USE_DEFCONFIG=y
+BR2_LINUX_KERNEL_DEFCONFIG="x86_64"
+
+# Init system — runit (lightweight)
+BR2_INIT_RUNIT=y
+
+# Root filesystem
+BR2_TARGET_ROOTFS_SQUASHFS=y
+
+# Python 3 (for AURA's chat interface)
+BR2_PACKAGE_PYTHON3=y
+BR2_PACKAGE_PYTHON3_PIP=y
+
+# Audio support (for VoS TTS/STT)
+BR2_PACKAGE_ALSA_LIB=y
+BR2_PACKAGE_ALSA_UTILS=y
+BR2_PACKAGE_PULSEAUDIO=y
+
+# Networking
+BR2_PACKAGE_IWD=y
+BR2_PACKAGE_DHCPCD=y
+BR2_PACKAGE_OPENSSH=y
+
+# Filesystem utilities
+BR2_PACKAGE_E2FSPROGS=y
+BR2_PACKAGE_UTIL_LINUX=y
+
+# System
+BR2_PACKAGE_BUSYBOX=y
+BR2_PACKAGE_KMOD=y
+
+# Firmware (for WiFi, GPU, etc.)
+BR2_PACKAGE_LINUX_FIRMWARE=y
+
+# Compression
+BR2_PACKAGE_SQUASHFS=y
+BR2_PACKAGE_ZSTD=y
+
+# GPU / display (framebuffer)
+BR2_PACKAGE_MESA3D=y
+BR2_PACKAGE_LIBDRM=y
+
+# No graphical desktop — AURA IS the interface
+# BR2_PACKAGE_XORG7 is not set
+# BR2_PACKAGE_WESTON is not set
+
+# Hostname
+BR2_TARGET_GENERIC_HOSTNAME="aura"
+BR2_TARGET_GENERIC_ISSUE="Welcome to AURA — AI Operating System"
